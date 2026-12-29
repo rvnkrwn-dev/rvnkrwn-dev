@@ -1,0 +1,220 @@
+---
+import { HERO, SITE, SOCIAL_LINKS } from "../config/site";
+import Icon from "./Icon.astro";
+
+const { subtitle, titleLines, titleAccent, description, cta } = HERO;
+
+const projectPoint = (u: number, v: number) => {
+  const radius = 118 + 52 * Math.cos(v);
+  const x = radius * Math.cos(u);
+  const y = radius * Math.sin(u);
+  const z = 52 * Math.sin(v);
+  const tiltY = y * Math.cos(0.82) - z * Math.sin(0.82);
+  const tiltZ = y * Math.sin(0.82) + z * Math.cos(0.82);
+  const turnX = x * Math.cos(-0.52) - tiltY * Math.sin(-0.52);
+  const turnY = x * Math.sin(-0.52) + tiltY * Math.cos(-0.52);
+  const perspective = 700 / (700 - tiltZ);
+  return [260 + turnX * perspective * 1.12, 245 + turnY * perspective * 1.12, tiltZ];
+};
+
+const rings = Array.from({ length: 92 }, (_, index) => {
+  const u = index / 92 * Math.PI * 2;
+  const points = Array.from({ length: 73 }, (_, step) => projectPoint(u, step / 72 * Math.PI * 2));
+  return {
+    d: points.map((point, step) => `${step ? "L" : "M"}${point[0].toFixed(1)},${point[1].toFixed(1)}`).join(" ") + "Z",
+    depth: points.reduce((sum, point) => sum + point[2], 0) / points.length,
+    light: 46 + 24 * Math.cos(u - .8),
+  };
+}).sort((a, b) => a.depth - b.depth);
+---
+
+<section class="hero" aria-labelledby="hero-heading" data-sculpture-hero>
+  <div class="container">
+    <div class="hero-topline">
+      <span class="eyebrow">{SITE.focus}</span>
+      <span class="availability"><span class="status-dot" />{SITE.currentRole}</span>
+    </div>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="hero-intro" data-reveal><span class="intro-line" />{subtitle}</p>
+        <h1 id="hero-heading" data-reveal>
+          {titleLines.map((line) => <span class="title-line">{line}{" "}</span>)}
+          <span class="title-accent display-serif">{titleAccent}</span>
+        </h1>
+        <p class="hero-description" data-reveal>{description}</p>
+        <div class="hero-actions" data-reveal>
+          <a href={`#${cta.primary.targetId}`} class="button button-primary">{cta.primary.text}<Icon name="arrow-up-right" size={18} /></a>
+          <a href={`#${cta.secondary.targetId}`} class="hero-secondary">{cta.secondary.text}<Icon name="arrow-right" size={17} /></a>
+        </div>
+      </div>
+      <div class="hero-visual" aria-hidden="true">
+        <div class="visual-grid" />
+        <span class="visual-coordinate coordinate-top">CRAFTED WITH PURPOSE</span>
+        <span class="visual-plus plus-top">+</span>
+        <span class="visual-plus plus-bottom">+</span>
+        <div class="orbit orbit-one" />
+        <div class="orbit orbit-two" />
+        <div class="sculpture-wrap" aria-hidden="true" data-sculpture-motion="torus" data-sculpture-motion-state="home" data-sculpture-scroll-trigger="home-to-projects">
+          <svg class="sculpture" viewBox="0 0 520 490" fill="none">
+            <defs>
+              <radialGradient id="sculpture-aura"><stop stop-color="#a7de67" stop-opacity=".15" /><stop offset="1" stop-color="#a7de67" stop-opacity="0" /></radialGradient>
+              <filter id="sculpture-shadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="14" /></filter>
+            </defs>
+            <circle cx="260" cy="245" r="245" fill="url(#sculpture-aura)" />
+            <ellipse cx="260" cy="406" rx="118" ry="15" fill="#000" opacity=".6" filter="url(#sculpture-shadow)" />
+            {rings.map((ring) => <path d={ring.d} fill="#1b2614" stroke={`hsl(85 64% ${ring.light}%)`} stroke-width="1.1" />)}
+          </svg>
+        </div>
+        <div class="craft-badge"><Icon name="sparkle" size={16} /><span>A little creativity.<br />A lot of possibility.</span></div>
+        <div class="code-card">
+          <div class="code-top"><span class="window-dots"><i /><i /><i /></span><span>developer.ts</span><Icon name="code" size={13} /></div>
+          <div class="code-content">
+            <span class="code-comment">// where ideas become real</span>
+            <span><b>const</b> developer = <em>{"{"}</em></span>
+            <span>&nbsp;&nbsp;name: <strong>'{SITE.name}'</strong>,</span>
+            <span>&nbsp;&nbsp;focus: <strong>'AI applications'</strong>,</span>
+            <span>&nbsp;&nbsp;always: <strong>'Research, build, validate'</strong></span>
+            <span><em>{"}"}</em>;</span>
+          </div>
+          <div class="code-bottom"><span><span class="status-dot" />All systems creative</span><span>UTF-8</span></div>
+        </div>
+        <div class="floating-tag"><Icon name="code" size={17} /><span>Code meets craft.</span></div>
+      </div>
+    </div>
+    <div class="hero-bottom">
+      <div class="hero-socials">
+        <span class="eyebrow">Find me on</span>
+        <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" aria-label="Revan on GitHub"><Icon name="github" size={17} /></a>
+        <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" aria-label="Revan on LinkedIn"><Icon name="linkedin" size={17} /></a>
+        <span class="social-divider" />
+        <span class="hero-location"><Icon name="globe" size={13} />{SITE.location}</span>
+      </div>
+      <a href="#projects" class="scroll-hint"><span class="eyebrow">Scroll to explore</span><span class="scroll-arrow"><Icon name="arrow-down" size={14} /></span></a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; overflow: hidden; }
+  .hero-topline { display: flex; align-items: center; justify-content: space-between; padding-top: 30px; }
+  .hero-topline > .eyebrow { font-size: 9px; letter-spacing: .12em; color: #9ba191; }
+  .availability { display: flex; align-items: center; gap: 9px; color: #c7cbbb; font: 400 10px/1.5 var(--font-mono); }
+  .hero-grid { display: grid; grid-template-columns: 1.12fr 1fr; align-items: center; gap: 10px; padding-top: 64px; padding-bottom: 70px; }
+  .hero-copy { position: relative; z-index: 2; }
+  .hero-intro { display: flex; align-items: center; gap: 12px; font-size: 12px; color: #bec3b5; margin-bottom: 26px; }
+  .intro-line { width: 25px; height: 1px; background: var(--color-accent); }
+  h1 { font-size: clamp(60px, 6.45vw, 94px); font-weight: 550; line-height: 1.035; letter-spacing: -.067em; }
+  .title-line { display: block; }
+  .title-accent { display: block; color: var(--color-accent); font-size: 1.13em; line-height: 1.09; padding-bottom: 5px; }
+  .hero-description { max-width: 400px; color: var(--color-muted); font-size: 13px; line-height: 1.9; margin-top: 28px; }
+  .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 30px; margin-top: 30px; }
+  .hero-secondary { display: inline-flex; align-items: center; gap: 14px; font-size: 12px; padding-block: 16px; color: #e0e3d9; }
+  .hero-secondary:hover { color: var(--color-accent); }
+  .hero-visual { min-width: 0; position: relative; height: 510px; isolation: isolate; }
+  .visual-grid { position: absolute; inset: -25px -20px -20px -20px; background-image: linear-gradient(#bbc9a309 1px, transparent 1px), linear-gradient(90deg, #bbc9a309 1px, transparent 1px); background-size: 38px 38px; mask-image: radial-gradient(ellipse, #000 20%, transparent 70%); }
+  .visual-coordinate { position: absolute; font: 400 8px/1.5 var(--font-mono); letter-spacing: .16em; color: #848d78; }
+  .coordinate-top { top: 14px; right: 7px; }
+  .visual-plus { position: absolute; color: #83956b; font: 300 24px var(--font-mono); }
+  .plus-top { top: 1px; left: 43px; }
+  .plus-bottom { bottom: 35px; right: 0; }
+  .orbit { position: absolute; width: 350px; height: 350px; border: 1px solid #b4d58814; border-radius: 50%; top: 38px; left: 78px; }
+  .orbit-one { transform: rotate(-25deg) scaleY(.7); }
+  .orbit-two { width: 420px; height: 420px; top: 1px; left: 42px; border-style: dashed; border-color: #b4d58810; }
+  .sculpture-wrap { position: absolute; width: 510px; max-width: 110%; right: -15px; top: -35px; pointer-events: none; }
+  .sculpture { width: 100%; height: auto; transform: rotate(-6deg); }
+  .craft-badge { position: absolute; display: flex; align-items: center; gap: 11px; top: 100px; right: -12px; padding: 12px 15px; background: #23271e; border: 1px solid #849d5b38; border-radius: 8px; transform: rotate(7deg); box-shadow: 0 8px 24px #0003; }
+  .craft-badge :global(svg) { color: var(--color-accent); }
+  .craft-badge > span { font: 400 9px/1.6 var(--font-mono); color: #d3ddc5; }
+  .code-card { position: absolute; width: 360px; right: 67px; top: 287px; border: 1px solid #84937742; background: #1b1f18ed; border-radius: 10px; box-shadow: 0 16px 60px #0006; backdrop-filter: blur(16px); transform: rotate(-5deg); }
+  .code-top { display: flex; align-items: center; gap: 14px; height: 38px; padding-inline: 15px; border-bottom: 1px solid #fff1; font: 400 9px var(--font-mono); color: #979e8f; }
+  .code-top > :global(svg) { margin-left: auto; }
+  .window-dots { display: flex; gap: 4px; }
+  .window-dots > i { width: 6px; height: 6px; border-radius: 50%; background: #606955; }
+  .window-dots > i:first-child { background: #b58b68; }
+  .window-dots > i:nth-child(2) { background: #bdc17b; }
+  .window-dots > i:nth-child(3) { background: #8caf6a; }
+  .code-content { display: flex; flex-direction: column; padding: 18px 18px 20px; color: #d9e2ce; font: 400 9px/1.95 var(--font-mono); }
+  .code-comment { color: #818c75; margin-bottom: 4px; }
+  .code-content b { font-weight: 400; color: #cab4e5; }
+  .code-content em { font-style: normal; color: #d3bc8a; }
+  .code-content strong { font-weight: 400; color: #c5e79d; }
+  .code-bottom { padding: 8px 13px; border-top: 1px solid #fff1; display: flex; justify-content: space-between; font: 400 7px var(--font-mono); color: #97a389; }
+  .code-bottom > span:first-child { display: inline-flex; align-items: center; gap: 6px; }
+  .code-bottom .status-dot { width: 4px; height: 4px; }
+  .floating-tag { position: absolute; top: 256px; left: 4px; display: inline-flex; align-items: center; gap: 8px; padding: 10px 13px; background: var(--color-accent); color: #263617; border-radius: 6px; font: 500 9px var(--font-mono); transform: rotate(-9deg); box-shadow: 0 6px 20px #0003; }
+  .hero-bottom { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 4px 29px; }
+  .hero-socials { display: flex; align-items: center; gap: 18px; }
+  .hero-socials > a { display: flex; align-items: center; justify-content: center; min-height: 36px; min-width: 26px; color: #a2a99a; }
+  .hero-socials > a:hover { color: var(--color-accent); }
+  .hero-socials .eyebrow { font-size: 8px; }
+  .social-divider { width: 1px; height: 16px; background: var(--color-line); margin-inline: 3px; }
+  .hero-location { display: inline-flex; align-items: center; gap: 8px; color: #979f8e; font: 400 9px var(--font-mono); }
+  .scroll-hint { display: flex; align-items: center; gap: 15px; }
+  .scroll-hint .eyebrow { font-size: 8px; }
+  .scroll-arrow { width: 29px; height: 38px; display: flex; align-items: center; justify-content: center; border: 1px solid #ffffff2b; border-radius: 16px; }
+  .scroll-hint:hover .scroll-arrow { color: var(--color-accent); border-color: var(--color-accent); }
+  @media (prefers-reduced-motion: no-preference) {
+    .sculpture { animation: float-sculpture 9s ease-in-out infinite; }
+    .craft-badge { animation: float-badge 7s ease-in-out infinite; }
+    @keyframes float-sculpture { 50% { transform: translateY(-12px) rotate(1deg); } }
+    @keyframes float-badge { 50% { transform: translateY(6px) rotate(4deg); } }
+  }
+  @media (max-width: 1200px) {
+    .hero-grid { gap: 0; grid-template-columns: 1.15fr 1fr; }
+    .hero-visual { height: 470px; }
+    .sculpture-wrap { width: 460px; right: -35px; top: -10px; }
+    .code-card { width: 330px; right: 0; top: 277px; }
+    .code-content { font-size: 8px; }
+    .floating-tag { top: 240px; left: 5px; }
+    .craft-badge { right: -18px; top: 88px; }
+    .orbit { left: 0; }
+  }
+  @media (max-width: 1000px) {
+    .hero-grid { padding-top: 50px; padding-bottom: 48px; }
+    h1 { font-size: clamp(55px, 6.7vw, 70px); }
+    .hero-visual { height: 440px; }
+    .sculpture-wrap { width: 410px; max-width: 125%; right: -30px; top: 5px; }
+    .code-card { width: 295px; top: 255px; right: -3px; }
+    .code-content { font-size: 7.5px; padding-inline: 14px; }
+    .hero-description { max-width: 320px; font-size: 12px; }
+    .hero-actions { gap: 22px; }
+    .hero-actions .button { padding-inline: 17px; font-size: 12px; gap: 12px; }
+    .craft-badge { right: -19px; font-size: 8px; }
+    .floating-tag { left: -6px; top: 230px; font-size: 8px; }
+    .hero-intro { font-size: 11px; }
+  }
+  @media (max-width: 700px) {
+    .hero-topline { padding-top: 23px; }
+    .hero-topline > .eyebrow { display: none; }
+    .availability { font-size: 9px; }
+    .hero-grid { grid-template-columns: 1fr; padding-top: 38px; padding-bottom: 15px; }
+    .hero-intro { margin-bottom: 23px; }
+    h1 { font-size: clamp(54px, 11vw, 76px); }
+    .hero-description { max-width: 400px; font-size: 13px; margin-top: 24px; }
+    .hero-actions { margin-top: 26px; gap: 27px; }
+    .hero-actions .button { min-height: 50px; padding-inline: 19px; }
+    .hero-visual { width: min(100%, 420px); justify-self: center; height: 405px; margin-top: 32px; }
+    .sculpture-wrap { width: 420px; max-width: 110%; right: -5px; top: -15px; }
+    .coordinate-top { top: 13px; right: 3px; font-size: 7px; }
+    .plus-top { left: 12px; top: 5px; }
+    .orbit { width: 310px; height: 310px; left: 25px; top: 20px; }
+    .orbit-two { width: 365px; height: 365px; left: 5px; top: 0; }
+    .code-card { width: 300px; max-width: 90%; right: 28px; top: 240px; }
+    .code-top { height: 30px; }
+    .code-content { font-size: 7.5px; padding: 12px 14px; }
+    .floating-tag { top: 211px; left: 4px; }
+    .craft-badge { top: 90px; right: 0; padding: 10px 12px; }
+    .craft-badge > span { font-size: 8px; }
+    .hero-bottom { padding-block: 17px 24px; align-items: flex-start; gap: 12px; }
+    .hero-socials { flex-wrap: wrap; gap: 8px 13px; min-width: 0; }
+    .hero-socials .eyebrow, .social-divider, .scroll-hint .eyebrow { display: none; }
+    .hero-location { flex-basis: 100%; font-size: 9px; }
+  }
+  @media (max-width: 360px) {
+    h1 { font-size: 49px; }
+    .hero-actions { gap: 17px; }
+    .hero-actions .button { font-size: 11px; }
+    .hero-secondary { font-size: 11px; gap: 8px; }
+    .code-card { right: 10px; }
+  }
+</style>

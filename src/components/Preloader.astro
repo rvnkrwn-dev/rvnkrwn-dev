@@ -1,0 +1,73 @@
+---
+import { SITE } from "../config/site";
+import Icon from "./Icon.astro";
+---
+
+<div id="page-curtain" class="page-curtain" data-state="idle" aria-hidden="true" transition:persist="page-curtain" transition:animate="none">
+  <div class="curtain-grid" />
+  <div class="curtain-top"><span>{SITE.name}</span><span>Thoughtfully crafted.</span></div>
+  <div class="curtain-content">
+    <div class="curtain-symbol"><span>rk<span>.</span></span><Icon name="sparkle" size={34} /></div>
+    <span class="curtain-eyebrow">A little extra care</span>
+    <p class="curtain-label">Welcome.</p>
+    <div class="curtain-progress"><span /></div>
+  </div>
+  <div class="curtain-bottom"><span class="curtain-caption">Getting things ready</span><span>Design · Code · Experience</span></div>
+  <div class="curtain-edge" />
+</div>
+
+<script is:inline>
+  (() => {
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches || location.hash) return;
+    try {
+      if (sessionStorage.getItem("rk:intro-seen") === "1") return;
+    } catch {}
+    document.documentElement.dataset.intro = "pending";
+    document.querySelectorAll("body > .site-header, body > main, body > .site-footer, .skip-link").forEach((element) => {
+      if (!element.inert) {
+        element.dataset.introLock = "";
+        element.inert = true;
+      }
+    });
+    document.body.setAttribute("aria-busy", "true");
+    const release = setTimeout(() => {
+      if (document.documentElement.dataset.intro !== "pending") return;
+      delete document.documentElement.dataset.intro;
+      document.querySelectorAll("[data-intro-lock]").forEach((element) => {
+        element.inert = false;
+        delete element.dataset.introLock;
+      });
+      document.body.removeAttribute("aria-busy");
+    }, 3500);
+    document.addEventListener("portfolio:intro-start", () => clearTimeout(release), { once: true });
+  })();
+</script>
+
+<style>
+  .page-curtain { position: fixed; inset: 0; z-index: 1000; overflow: hidden; display: grid; place-items: center; visibility: hidden; pointer-events: none; background: #171c13; color: var(--color-text); }
+  :global(html[data-intro="pending"]) .page-curtain { visibility: visible; pointer-events: auto; }
+  .page-curtain:not([data-state="idle"]) { pointer-events: auto; }
+  .curtain-grid { position: absolute; inset: 0; background-image: linear-gradient(#c5f27709 1px, transparent 1px), linear-gradient(90deg, #c5f27709 1px, transparent 1px); background-size: 72px 72px; mask-image: radial-gradient(ellipse at center, black, transparent 65%); }
+  .curtain-top, .curtain-bottom { position: absolute; left: max(24px, calc((100% - 1240px) / 2)); right: max(24px, calc((100% - 1240px) / 2)); display: flex; align-items: center; justify-content: space-between; gap: 20px; font: 400 10px/1.6 var(--font-mono); color: #a6b099; }
+  .curtain-top { top: 37px; }
+  .curtain-top > span:first-child { color: var(--color-text); }
+  .curtain-bottom { bottom: 32px; font-size: 9px; }
+  .curtain-content { display: flex; flex-direction: column; align-items: center; position: relative; padding: 30px; text-align: center; }
+  .curtain-symbol { position: relative; margin-bottom: 32px; }
+  .curtain-symbol > span { display: block; font-size: clamp(90px, 13vw, 160px); line-height: 1; font-weight: 750; letter-spacing: -.12em; padding-right: .12em; }
+  .curtain-symbol > span > span { color: var(--color-accent); }
+  .curtain-symbol :global(svg) { position: absolute; top: -4px; right: -36px; color: var(--color-accent); }
+  .curtain-eyebrow { color: #adb9a0; font: 400 9px/1.7 var(--font-mono); text-transform: uppercase; letter-spacing: .22em; }
+  .curtain-label { font: italic 400 clamp(36px, 5.5vw, 65px)/1.2 var(--font-serif); color: var(--color-accent); margin-top: 10px; }
+  .curtain-progress { width: 140px; height: 2px; overflow: hidden; background: #c5f27720; margin-top: 35px; }
+  .curtain-progress > span { display: block; height: 100%; background: var(--color-accent); transform: scaleX(0); transform-origin: left; }
+  .curtain-edge { position: absolute; bottom: 0; left: 0; right: 0; height: 4px; background: var(--color-accent); }
+  @media (max-width: 700px) {
+    .curtain-top, .curtain-bottom { font-size: 8px; }
+    .curtain-top { top: 27px; }
+    .curtain-top > span:last-child, .curtain-bottom > span:last-child { display: none; }
+    .curtain-symbol { margin-bottom: 26px; }
+    .curtain-symbol :global(svg) { width: 23px; height: 23px; right: -23px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .page-curtain { display: none !important; } }
+</style>

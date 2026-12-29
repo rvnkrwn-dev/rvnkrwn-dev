@@ -1,0 +1,148 @@
+---
+import { PROJECTS, SOCIAL_LINKS } from "../config/site";
+import ProjectImage from "./ProjectImage.astro";
+import Icon from "./Icon.astro";
+
+const filters = [
+  { id: "all", label: "All case studies", count: PROJECTS.items.length },
+  { id: "web", label: "Web development", count: PROJECTS.items.filter((project) => project.category !== "Mobile Apps").length },
+  { id: "mobile", label: "Mobile apps", count: PROJECTS.items.filter((project) => project.category === "Mobile Apps").length },
+];
+---
+
+<section id="projects" class="section projects-section" aria-labelledby="projects-heading">
+  <div class="container">
+    <div class="section-kicker eyebrow" data-reveal><span>01 /</span><span>{PROJECTS.sectionLabel}</span></div>
+    <div class="section-heading-row" data-reveal>
+      <h2 id="projects-heading" class="section-title">Research to<br /><span class="display-serif">real-world impact.</span></h2>
+      <p class="section-copy">{PROJECTS.sectionDescription}</p>
+    </div>
+    <div class="engineering-highlights" aria-label="Current engineering highlights">
+      {PROJECTS.highlights.map((project, index) => <article class="highlight-card" data-engineering-highlight data-reveal aria-labelledby={`highlight-${index}`}>
+        <p class="highlight-meta eyebrow">{project.date} · {project.company}</p>
+        <h3 id={`highlight-${index}`}>{project.title}</h3>
+        <p class="highlight-role">{project.role}</p>
+        <p class="highlight-description">{project.description}</p>
+        <p class="highlight-outcome">{project.outcome}</p>
+        <div class="project-tags">{project.tags.map((tag) => <span class="pill">{tag}</span>)}</div>
+      </article>)}
+    </div>
+    <div class="archive-heading" data-reveal>
+      <p class="eyebrow">Project archive</p>
+      <h3>More work, <span class="display-serif">in detail.</span></h3>
+    </div>
+    <div class="projects-toolbar">
+      <div class="project-filters" role="group" aria-label="Filter case studies" hidden>
+        {filters.map((filter) => <button type="button" class:list={["filter-button", { "is-active": filter.id === "all" }]} data-filter={filter.id} aria-pressed={filter.id === "all"} aria-controls="projects-grid">{filter.label}<span>{String(filter.count).padStart(2, "0")}</span></button>)}
+      </div>
+      <span class="project-count eyebrow" role="status" aria-live="polite" aria-atomic="true"><span id="visible-project-count">{PROJECTS.items.length}</span> case studies in the archive</span>
+    </div>
+    <div class="projects-grid" id="projects-grid" data-active-filter="all">
+      {PROJECTS.items.map((project, index) => <article class:list={["project-card", { "project-wide": index === PROJECTS.items.length - 1 }]} data-category={project.category === "Mobile Apps" ? "mobile" : "web"} data-project-card>
+        <a href={`/projects/${project.slug}`} class="project-link" aria-label={`View ${project.title} project`}>
+          <div class="project-image-wrap">
+            <ProjectImage project={project} class="project-image" />
+            <span class="image-label"><span class="image-label-dot" />{project.category === "Mobile Apps" ? "Mobile application" : "Web experience"}</span>
+            <span class="image-open"><Icon name="arrow-up-right" size={22} /></span>
+          </div>
+          <div class="project-info">
+            <div class="project-category eyebrow"><span>{String(index + 1).padStart(2, "0")} /</span>{project.category === "Mobile Apps" ? "Mobile development" : "Design & development"}</div>
+            <div class="project-title-row"><h3>{project.title}</h3><span class="project-arrow"><Icon name="arrow-up-right" size={23} /></span></div>
+            <p class="project-description">{project.tagline}</p>
+            <div class="project-tags">{project.tags.map((tag) => <span class="pill">{tag}</span>)}</div>
+            {index === PROJECTS.items.length - 1 && <span class="project-case-link">Explore the project <Icon name="arrow-up-right" size={16} /></span>}
+          </div>
+        </a>
+      </article>)}
+    </div>
+    <div class="projects-end" data-reveal><span>Always exploring. Always building.</span><a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" class="text-link">More on GitHub<Icon name="arrow-up-right" size={16} /></a></div>
+  </div>
+</section>
+
+<style>
+  .section-heading-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; }
+  .section-heading-row .display-serif { color: #c5cbbd; }
+  .section-heading-row > p { font-size: 12px; line-height: 1.9; padding-bottom: 5px; }
+  .engineering-highlights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 40px; }
+  .highlight-card { display: flex; flex-direction: column; min-width: 0; padding: 26px; border: 1px solid var(--color-line); border-radius: 10px; background: var(--color-surface); }
+  .highlight-meta { font-size: 9px; letter-spacing: .04em; line-height: 1.8; color: var(--color-accent); }
+  .highlight-card h3 { margin-top: 24px; font-size: 25px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
+  .highlight-role { margin-top: 12px; font: 400 9px/1.7 var(--font-mono); color: var(--color-muted); }
+  .highlight-description { margin-block: 20px 24px; font-size: 12px; line-height: 1.85; color: var(--color-muted); }
+  .highlight-outcome { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--color-line); font-size: 12px; line-height: 1.8; }
+  .archive-heading { margin-top: 64px; }
+  .archive-heading h3 { margin-top: 14px; font-size: 32px; font-weight: 600; letter-spacing: -.04em; }
+  .projects-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-top: 42px; margin-bottom: 27px; }
+  .project-filters { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+  .filter-button { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 10px 15px; border: 1px solid var(--color-line); background: transparent; border-radius: 6px; color: #a9afa0; font-size: 10px; transition: color .2s, background .2s, border-color .2s; }
+  .filter-button > span { font: 400 8px var(--font-mono); color: #858e79; }
+  .filter-button:hover { border-color: #ffffff40; color: var(--color-text); }
+  .filter-button.is-active { background: var(--color-accent); color: #243515; border-color: var(--color-accent); }
+  .filter-button.is-active > span { color: #496431; }
+  .project-count { font-size: 8px; letter-spacing: .04em; text-transform: none; }
+  .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 38px 25px; }
+  .project-card { min-width: 0; }
+  .project-link { display: block; border-radius: 10px; }
+  .project-image-wrap { position: relative; overflow: hidden; background: var(--color-surface); border: 1px solid #ffffff0a; border-radius: 10px; aspect-ratio: 1.5; isolation: isolate; }
+  .project-image-wrap::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(180deg, #0003, transparent 30%); }
+  .project-image-wrap :global(img) { width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.65,.2,1), filter .7s; filter: saturate(.78); }
+  .project-link:hover :global(img), .project-link:focus-visible :global(img) { transform: scale(1.035); filter: saturate(1); }
+  .image-label { position: absolute; z-index: 1; top: 17px; left: 17px; display: inline-flex; align-items: center; gap: 7px; padding: 7px 11px; border: 1px solid #fff3; border-radius: 4px; background: #1b211dcc; backdrop-filter: blur(10px); color: #eef2e8; font: 400 8px var(--font-mono); }
+  .image-label-dot { width: 4px; height: 4px; background: var(--color-accent); border-radius: 50%; }
+  .image-open { display: flex; justify-content: center; align-items: center; position: absolute; z-index: 1; right: 18px; bottom: 18px; width: 46px; height: 46px; border-radius: 50%; color: #1e2a14; background: var(--color-accent); opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; }
+  .project-link:hover .image-open, .project-link:focus-visible .image-open { opacity: 1; transform: translateY(0); }
+  .project-info { padding: 22px 2px 0; }
+  .project-category { display: flex; gap: 11px; font-size: 8px; letter-spacing: .08em; }
+  .project-category > span { color: var(--color-accent); }
+  .project-title-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin-top: 10px; }
+  .project-title-row > h3 { font-size: 24px; font-weight: 600; letter-spacing: -.04em; }
+  .project-arrow { color: #c0c8b5; transition: transform .2s, color .2s; }
+  .project-link:hover .project-arrow { color: var(--color-accent); transform: translate(2px, -2px); }
+  .project-description { color: var(--color-muted); font-size: 11px; line-height: 1.9; margin-top: 9px; max-width: 470px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 17px; }
+  .project-tags .pill { font-size: 8px; padding: 4px 9px; }
+  .project-wide { grid-column: 1 / -1; margin-top: 8px; }
+  .project-wide .project-link { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--color-surface); border: 1px solid var(--color-line); overflow: hidden; }
+  .project-wide .project-image-wrap { aspect-ratio: 1.75; border: 0; border-radius: 0; height: 100%; }
+  .project-wide .project-info { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding: 36px; }
+  .project-wide .project-title-row { width: 100%; }
+  .project-wide h3 { max-width: 250px; font-size: 29px; line-height: 1.25; }
+  .project-wide .project-arrow { display: none; }
+  .project-case-link { display: inline-flex; align-items: center; gap: 12px; font-size: 10px; font-weight: 600; margin-top: 26px; color: var(--color-accent); }
+  .projects-end { display: flex; align-items: center; justify-content: center; gap: 24px; margin-top: 47px; }
+  .projects-end > span { color: var(--color-muted); font-size: 11px; }
+  .projects-end .text-link { font-size: 11px; }
+  @media (max-width: 1000px) {
+    .section-heading-row > p { max-width: 285px; font-size: 11px; }
+    .desktop-break { display: none; }
+    .project-wide .project-info { padding: 27px; }
+    .project-wide h3 { font-size: 25px; }
+    .project-count { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  }
+  @media (max-width: 700px) {
+    .engineering-highlights { grid-template-columns: 1fr; gap: 14px; }
+    .highlight-card { padding: 24px; }
+    .section-heading-row { display: block; }
+    .section-heading-row > p { max-width: 350px; margin-top: 24px; font-size: 12px; }
+    .projects-toolbar { margin-top: 28px; margin-bottom: 23px; }
+    .project-filters { gap: 6px; }
+    .filter-button { padding: 9px 11px; gap: 6px; font-size: 9px; min-height: 42px; }
+    .projects-grid { grid-template-columns: 1fr; gap: 34px; }
+    .project-image-wrap { aspect-ratio: 1.48; }
+    .project-info { padding-top: 17px; }
+    .project-title-row > h3 { font-size: 23px; }
+    .project-description { font-size: 11px; }
+    .project-wide { grid-column: auto; margin-top: 0; }
+    .project-wide .project-link { display: block; background: transparent; border: 0; overflow: visible; }
+    .project-wide .project-image-wrap { aspect-ratio: 1.5; border-radius: 10px; }
+    .project-wide .project-info { display: block; padding: 17px 2px 0; }
+    .project-wide h3 { max-width: none; font-size: 23px; }
+    .project-wide .project-arrow { display: block; }
+    .project-case-link { display: none; }
+    .projects-end { margin-top: 30px; gap: 10px; flex-direction: column; }
+    .image-label { top: 13px; left: 13px; }
+    .image-open { display: none; }
+  }
+  @media (max-width: 360px) { .filter-button { font-size: 8px; padding-inline: 8px; } }
+</style>
+

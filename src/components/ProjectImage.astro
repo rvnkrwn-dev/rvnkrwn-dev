@@ -1,0 +1,27 @@
+---
+import { Image } from "astro:assets";
+import type { ImageMetadata } from "astro";
+
+interface Props {
+  project: { title: string; image: ImageMetadata };
+  class?: string;
+  eager?: boolean;
+  sizes?: string;
+}
+
+const { project, class: className, eager = false, sizes = "(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) 50vw, 620px" } = Astro.props;
+const widths = [...new Set([480, 800, 1200, Math.min(1600, project.image.width)].filter((width) => width <= project.image.width))].sort((a, b) => a - b);
+---
+
+<Image
+  src={project.image}
+  alt={`${project.title} — project preview`}
+  class={className}
+  widths={widths}
+  sizes={sizes}
+  width={Math.min(1600, project.image.width)}
+  format="webp"
+  quality={82}
+  loading={eager ? "eager" : "lazy"}
+  decoding="async"
+/>

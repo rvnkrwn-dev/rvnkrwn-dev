@@ -1,0 +1,840 @@
+---
+import Icon from "../components/Icon.astro";
+import Layout from "../layouts/Layout.astro";
+import { ABOUT, SITE } from "../config/site";
+
+const titleLead = ABOUT.pageTitle.slice(0, -1).join(" ");
+const titleAccent = ABOUT.pageTitle[ABOUT.pageTitle.length - 1] ?? "";
+const ctaWords = ABOUT.cta.title.split(" ");
+const ctaLead = ctaWords.slice(0, -1).join(" ");
+const ctaAccent = ctaWords[ctaWords.length - 1] ?? "";
+const monogram = SITE.name
+  .split(" ")
+  .map((name) => name.charAt(0))
+  .join("");
+const skillIcons = ["code", "sparkle", "layers", "terminal"] as const;
+---
+
+<Layout title={`About — ${SITE.name}`} description={ABOUT.intro}>
+  <main id="main-content" class="about-page" tabindex="-1">
+    <header class="about-hero">
+      <div class="container about-hero-grid">
+        <div class="about-hero-copy" data-reveal>
+          <div class="hero-kicker">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="eyebrow">Meet {SITE.name}</span>
+          </div>
+          <h1 class="about-title">
+            <span class="about-title-line">{titleLead}</span>
+            <span class="about-title-line about-title-accent display-serif">
+              {titleAccent}
+            </span>
+          </h1>
+          <p class="about-hero-summary">
+            {SITE.focus}. From system architecture to production.
+          </p>
+        </div>
+
+        <aside class="about-identity" aria-label={`About ${SITE.name}`} data-reveal>
+          <div class="monogram-stage" aria-hidden="true">
+            <span class="monogram-orbit monogram-orbit-one"></span>
+            <span class="monogram-orbit monogram-orbit-two"></span>
+            <span class="monogram-grid"></span>
+            <strong>{monogram}</strong>
+            <span class="monogram-note">RESEARCH. BUILD. VALIDATE.</span>
+          </div>
+          <div class="identity-note">
+            <span class="eyebrow">{SITE.currentRole}</span>
+            <p>AI applications, enterprise systems, and SaaS platforms.</p>
+            <div class="identity-note-footer">
+              <span>Full-Stack</span>
+              <span aria-hidden="true">+</span>
+              <span>AI & R&D</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </header>
+
+    <section class="about-story section" aria-labelledby="about-story-title">
+      <div class="container story-grid">
+        <div class="story-label" data-reveal>
+          <p class="eyebrow">01 / {ABOUT.pageLabel}</p>
+          <p>Creating useful things with care and clarity.</p>
+        </div>
+
+        <div class="story-content" data-reveal>
+          <h2 id="about-story-title" class="section-title">
+            Ideas, made <span class="display-serif">useful.</span>
+          </h2>
+          <p class="story-intro">{ABOUT.intro}</p>
+          <div class="story-copy">
+            {ABOUT.paragraphs.map((paragraph) => <p>{paragraph}</p>)}
+          </div>
+
+          <dl class="about-stats" aria-label="Career highlights">
+            {ABOUT.stats.map((stat) => (
+              <div class="stat-card">
+                <dt>{stat.label}</dt>
+                <dd>{stat.number}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-skills section" aria-labelledby="skills-title">
+      <div class="container">
+        <div class="section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow">02 / {ABOUT.skills.sectionLabel}</p>
+            <h2 id="skills-title" class="section-title">
+              {ABOUT.skills.sectionTitle}, a versatile
+              <span class="display-serif"> toolkit.</span>
+            </h2>
+          </div>
+          <p class="section-copy">
+            From early concepts to dependable production experiences, every
+            discipline supports the same goal: useful work that feels good to use.
+          </p>
+        </div>
+
+        <div class="skills-grid">
+          {ABOUT.skills.categories.map((category, index) => (
+            <article class="skill-card" data-reveal>
+              <div class="skill-card-header">
+                <span class="skill-index">0{index + 1}</span>
+                <span class="skill-icon" aria-hidden="true">
+                  <Icon name={skillIcons[index] ?? "code"} size={20} />
+                </span>
+              </div>
+              <h3>{category.title}</h3>
+              <ul>
+                {category.items.map((item) => (
+                  <li>
+                    <Icon name="check" size={15} class="skill-check" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-experience section" aria-labelledby="experience-title">
+      <div class="container experience-layout">
+        <div class="experience-intro" data-reveal>
+          <p class="eyebrow">03 / {ABOUT.experience.sectionLabel}</p>
+          <h2 id="experience-title" class="section-title">
+            {ABOUT.experience.sectionTitle}, in
+            <span class="display-serif"> practice.</span>
+          </h2>
+          <p class="section-copy">
+            Enterprise engineering, SaaS delivery, research, and mentoring —
+            across the full software development lifecycle.
+          </p>
+        </div>
+
+        <ol class="experience-timeline">
+          {ABOUT.experience.timeline.map((item, index) => (
+            <li data-reveal>
+              <span class="timeline-number" aria-hidden="true">0{index + 1}</span>
+              <div class="timeline-main">
+                <time>{item.date}</time>
+                <h3>{item.title}</h3>
+                <p class="timeline-company">{item.company}</p>
+              </div>
+              <p class="timeline-description">{item.description}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="about-education section" aria-labelledby="education-title">
+      <div class="container">
+        <div class="section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow">04 / Foundation</p>
+            <h2 id="education-title" class="section-title">Education & <span class="display-serif">perspective.</span></h2>
+          </div>
+        </div>
+        <div class="education-grid">
+          <article class="credential-card" data-reveal>
+            <p class="eyebrow">{ABOUT.education.date}</p>
+            <h3>{ABOUT.education.degree}</h3>
+            <p class="credential-issuer">{ABOUT.education.field} · {ABOUT.education.institution}</p>
+            <p>{ABOUT.education.location}</p>
+            <p class="education-gpa">GPA: {ABOUT.education.gpa}</p>
+            <ul class="coursework" aria-label="Relevant coursework">
+              {ABOUT.education.coursework.map((course) => <li class="pill">{course}</li>)}
+            </ul>
+          </article>
+          <aside class="credential-card" aria-labelledby="languages-title" data-reveal>
+            <p class="eyebrow">Communication</p>
+            <h3 id="languages-title">Languages</h3>
+            <dl class="languages-list">
+              {ABOUT.languages.map((language) => <div><dt>{language.name}</dt><dd>{language.proficiency}</dd></div>)}
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="about-credentials section" aria-labelledby="credentials-title">
+      <div class="container">
+        <div class="section-heading-row" data-reveal>
+          <div>
+            <p class="eyebrow">05 / Continuous learning</p>
+            <h2 id="credentials-title" class="section-title">Certifications & <span class="display-serif">programs.</span></h2>
+          </div>
+        </div>
+        <div class="credentials-grid">
+          {ABOUT.certifications.map((credential) => <article class="credential-card" data-reveal>
+            <p class="eyebrow">Certification</p>
+            <h3>{credential.title}</h3>
+            <p class="credential-issuer">{credential.issuer}</p>
+            <p>{credential.detail}</p>
+            {credential.link && <a href={credential.link} class="text-link" target="_blank" rel="noopener noreferrer" aria-label={`View ${credential.title} credential`}>View credential<Icon name="arrow-up-right" size={15} /></a>}
+          </article>)}
+          {ABOUT.programs.map((program) => <article class="credential-card program-card" data-reveal>
+            <p class="eyebrow">Scholarship & program</p>
+            <h3>{program.title}</h3>
+            <p class="credential-issuer">{program.issuer}</p>
+            <p>{program.detail}</p>
+            <a href={program.link} class="text-link" target="_blank" rel="noopener noreferrer">{program.linkLabel}<Icon name="arrow-up-right" size={15} /></a>
+          </article>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="about-cta section" aria-labelledby="about-cta-title">
+      <div class="container">
+        <div class="cta-panel" data-reveal>
+          <div>
+            <div class="cta-kicker">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span class="eyebrow">Let's connect</span>
+            </div>
+            <h2 id="about-cta-title">
+              {ctaLead}<span class="display-serif"> {ctaAccent}</span>
+            </h2>
+            <p>{ABOUT.cta.description}</p>
+          </div>
+          <a href={ABOUT.cta.buttonLink} class="button button-primary">
+            {ABOUT.cta.buttonText}
+            <Icon name="arrow-up-right" size={18} />
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+</Layout>
+
+<style>
+  .about-page {
+    min-height: 100vh;
+    overflow: clip;
+  }
+
+  .about-hero {
+    position: relative;
+    padding: clamp(112px, 15vw, 176px) 0 96px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .about-hero::before {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    content: "";
+    background:
+      radial-gradient(circle at 83% 32%, rgba(197, 242, 119, 0.1), transparent 25rem),
+      linear-gradient(112deg, rgba(255, 255, 255, 0.025), transparent 42%);
+    pointer-events: none;
+  }
+
+  .about-hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.72fr);
+    align-items: end;
+    gap: clamp(48px, 8vw, 136px);
+  }
+
+  .hero-kicker,
+  .cta-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .about-title {
+    max-width: 760px;
+    margin: 28px 0 30px;
+    font-size: clamp(70px, 9.7vw, 144px);
+    font-weight: 650;
+    letter-spacing: -0.09em;
+    line-height: 0.83;
+  }
+
+  .about-title-line {
+    display: block;
+  }
+
+  .about-title-accent {
+    margin-left: 0.36em;
+    color: var(--color-accent);
+    font-size: 1.16em;
+    line-height: 0.78;
+  }
+
+  .about-hero-summary {
+    max-width: 390px;
+    color: var(--color-muted);
+    font-size: clamp(16px, 1.5vw, 19px);
+    line-height: 1.65;
+  }
+
+  .about-identity {
+    width: min(100%, 408px);
+    justify-self: end;
+  }
+
+  .monogram-stage {
+    position: relative;
+    display: grid;
+    min-height: 355px;
+    overflow: hidden;
+    place-items: center;
+    border: 1px solid var(--color-line);
+    background:
+      linear-gradient(135deg, rgba(197, 242, 119, 0.2), transparent 46%),
+      var(--color-surface);
+  }
+
+  .monogram-stage::before,
+  .monogram-stage::after {
+    position: absolute;
+    content: "";
+    pointer-events: none;
+  }
+
+  .monogram-stage::before {
+    inset: 18px;
+    border: 1px solid rgba(255, 255, 255, 0.09);
+  }
+
+  .monogram-stage::after {
+    width: 72%;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.14);
+    transform: rotate(-38deg);
+  }
+
+  .monogram-stage strong {
+    z-index: 2;
+    color: var(--color-text);
+    font-size: clamp(98px, 12vw, 176px);
+    font-weight: 650;
+    letter-spacing: -0.15em;
+    line-height: 0.8;
+  }
+
+  .monogram-orbit {
+    position: absolute;
+    border: 1px solid rgba(197, 242, 119, 0.32);
+    border-radius: 50%;
+  }
+
+  .monogram-orbit-one {
+    width: 240px;
+    height: 240px;
+    transform: translate(26%, -18%);
+  }
+
+  .monogram-orbit-two {
+    width: 360px;
+    height: 360px;
+    transform: translate(-23%, 21%);
+  }
+
+  .monogram-grid {
+    position: absolute;
+    inset: 0;
+    opacity: 0.35;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+    background-size: 30px 30px;
+    mask-image: linear-gradient(to bottom right, black, transparent 75%);
+  }
+
+  .monogram-note {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    z-index: 2;
+    color: var(--color-muted);
+    font: 400 9px/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .identity-note {
+    padding: 24px 26px 22px;
+    border: 1px solid var(--color-line);
+    border-top: 0;
+    background: rgba(255, 255, 255, 0.025);
+  }
+
+  .identity-note p {
+    max-width: 300px;
+    margin-top: 13px;
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.025em;
+    line-height: 1.45;
+  }
+
+  .identity-note-footer {
+    display: flex;
+    gap: 9px;
+    margin-top: 30px;
+    color: var(--color-muted);
+    font: 400 10px/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .about-story {
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .story-grid,
+  .experience-layout {
+    display: grid;
+    grid-template-columns: minmax(180px, 0.55fr) minmax(0, 1.45fr);
+    gap: clamp(44px, 10vw, 154px);
+  }
+
+  .story-label {
+    padding-top: 10px;
+  }
+
+  .story-label > p:last-child {
+    max-width: 180px;
+    margin-top: 20px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.65;
+  }
+
+  .story-content .section-title {
+    max-width: 620px;
+  }
+
+  .story-intro {
+    max-width: 680px;
+    margin: 34px 0 24px;
+    font-size: clamp(19px, 2.1vw, 27px);
+    font-weight: 500;
+    letter-spacing: -0.035em;
+    line-height: 1.48;
+  }
+
+  .story-copy {
+    display: grid;
+    max-width: 660px;
+    gap: 16px;
+  }
+
+  .story-copy p {
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.85;
+  }
+
+  .about-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1px;
+    margin-top: 58px;
+    background: var(--color-line);
+    border: 1px solid var(--color-line);
+  }
+
+  .stat-card {
+    display: flex;
+    min-height: 152px;
+    padding: 22px;
+    flex-direction: column;
+    justify-content: space-between;
+    background: var(--color-bg);
+  }
+
+  .stat-card dt {
+    order: 2;
+    max-width: 100px;
+    color: var(--color-muted);
+    font: 400 10px/1.45 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .stat-card dd {
+    color: var(--color-accent);
+    font-size: clamp(34px, 4vw, 52px);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 1;
+  }
+
+  .about-skills {
+    position: relative;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.018), transparent 45%);
+  }
+
+  .section-heading-row {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 48px;
+    margin-bottom: 52px;
+  }
+
+  .section-heading-row .section-title,
+  .experience-intro .section-title {
+    margin-top: 18px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-auto-rows: minmax(186px, auto);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .skill-card {
+    display: flex;
+    min-height: 250px;
+    padding: 26px;
+    flex-direction: column;
+    grid-column: span 3;
+    border: 1px solid var(--color-line);
+    background: var(--color-surface);
+    transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+  }
+
+  .skill-card:nth-child(1) {
+    grid-row: span 2;
+    grid-column: span 6;
+  }
+
+  .skill-card:nth-child(4) {
+    grid-column: span 6;
+  }
+
+  .skill-card:hover {
+    border-color: rgba(197, 242, 119, 0.52);
+    background: var(--color-surface-raised, #22251f);
+    transform: translateY(-4px);
+  }
+
+  .skill-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .skill-index {
+    color: var(--color-muted);
+    font: 400 10px/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .skill-icon {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    color: var(--color-accent);
+    border: 1px solid rgba(197, 242, 119, 0.35);
+    border-radius: 50%;
+  }
+
+  .skill-card h3 {
+    margin-top: auto;
+    font-size: clamp(21px, 2.2vw, 31px);
+    font-weight: 650;
+    letter-spacing: -0.055em;
+  }
+
+  .skill-card ul {
+    display: grid;
+    gap: 8px;
+    margin-top: 25px;
+    list-style: none;
+  }
+
+  .skill-card li {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    color: var(--color-muted);
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  :global(.skill-check) {
+    width: 15px;
+    margin-top: 2px;
+    flex: 0 0 auto;
+    color: var(--color-accent);
+  }
+
+  .about-experience {
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience-intro {
+    position: sticky;
+    top: 118px;
+    align-self: start;
+  }
+
+  .experience-intro .section-copy {
+    margin-top: 28px;
+  }
+
+  .experience-timeline {
+    list-style: none;
+    border-top: 1px solid var(--color-line);
+  }
+
+  .experience-timeline li {
+    display: grid;
+    grid-template-columns: 52px minmax(160px, 0.7fr) minmax(0, 1.3fr);
+    gap: 24px;
+    padding: 32px 0 34px;
+    border-bottom: 1px solid var(--color-line);
+  }
+
+  .timeline-number {
+    color: var(--color-accent);
+    font: 400 10px/1.4 var(--font-mono);
+    letter-spacing: 0.12em;
+  }
+
+  .timeline-main time {
+    display: block;
+    margin-bottom: 19px;
+    color: var(--color-muted);
+    font: 400 10px/1.4 var(--font-mono);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .timeline-main h3 {
+    font-size: 19px;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+  }
+
+  .timeline-company {
+    margin-top: 7px;
+    color: var(--color-accent);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .timeline-description {
+    max-width: 380px;
+    color: var(--color-muted);
+    font-size: 14px;
+    line-height: 1.75;
+  }
+
+  .about-cta {
+    padding-top: 0;
+  }
+
+  .about-education { padding-top: 0; }
+  .about-credentials { padding-top: 0; }
+  .education-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; }
+  .credentials-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .credential-card { min-width: 0; padding: 30px; border: 1px solid var(--color-line); background: var(--color-surface); }
+  .credential-card h3 { margin-top: 18px; font-size: 24px; font-weight: 600; line-height: 1.35; letter-spacing: -.035em; }
+  .credential-card p:not(.eyebrow) { margin-top: 14px; color: var(--color-muted); font-size: 13px; line-height: 1.8; }
+  .credential-card .credential-issuer { color: var(--color-text); }
+  .credential-card .education-gpa { color: var(--color-accent); font-weight: 700; }
+  .credential-card .text-link { margin-top: 18px; }
+  .program-card { border-color: #c5f27735; }
+  .coursework { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; }
+  .languages-list { display: grid; gap: 18px; margin-top: 24px; }
+  .languages-list dt { font-size: 14px; }
+  .languages-list dd { margin: 6px 0 0; color: var(--color-muted); font: 400 10px/1.8 var(--font-mono); }
+
+  .cta-panel {
+    display: flex;
+    min-height: 300px;
+    padding: clamp(30px, 5vw, 66px);
+    align-items: end;
+    justify-content: space-between;
+    gap: 42px;
+    border: 1px solid rgba(197, 242, 119, 0.38);
+    background:
+      radial-gradient(circle at 88% 10%, rgba(197, 242, 119, 0.22), transparent 18rem),
+      var(--color-surface);
+  }
+
+  .cta-panel h2 {
+    max-width: 570px;
+    margin-top: 24px;
+    font-size: clamp(42px, 5vw, 70px);
+    font-weight: 650;
+    letter-spacing: -0.075em;
+    line-height: 0.98;
+  }
+
+  .cta-panel p:not(.eyebrow) {
+    margin-top: 18px;
+    color: var(--color-muted);
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .cta-panel .button {
+    flex: 0 0 auto;
+  }
+
+  @media (max-width: 1000px) {
+    .about-hero-grid,
+    .story-grid,
+    .experience-layout {
+      grid-template-columns: 1fr;
+    }
+
+    .about-identity {
+      justify-self: start;
+    }
+
+    .story-label {
+      display: flex;
+      gap: 28px;
+      align-items: baseline;
+      padding-top: 0;
+    }
+
+    .story-label > p:last-child {
+      margin-top: 0;
+    }
+
+    .skills-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .skill-card,
+    .skill-card:nth-child(1),
+    .skill-card:nth-child(4) {
+      min-height: 280px;
+      grid-column: auto;
+      grid-row: auto;
+    }
+
+    .experience-intro {
+      position: static;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .education-grid, .credentials-grid { grid-template-columns: 1fr; }
+    .credential-card { padding: 24px; }
+    .about-hero {
+      padding-bottom: 64px;
+    }
+
+    .about-title {
+      margin-top: 24px;
+      font-size: clamp(58px, 18vw, 92px);
+      line-height: 0.86;
+    }
+
+    .about-title-accent {
+      margin-left: 0.16em;
+    }
+
+    .about-identity {
+      width: 100%;
+    }
+
+    .monogram-stage {
+      min-height: 290px;
+    }
+
+    .story-label,
+    .section-heading-row,
+    .cta-panel {
+      display: block;
+    }
+
+    .story-label > p:last-child {
+      margin-top: 15px;
+    }
+
+    .section-heading-row .section-copy {
+      margin-top: 24px;
+    }
+
+    .about-stats {
+      grid-template-columns: 1fr;
+    }
+
+    .stat-card {
+      min-height: 126px;
+    }
+
+    .skills-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .skill-card,
+    .skill-card:nth-child(1),
+    .skill-card:nth-child(4) {
+      min-height: 232px;
+    }
+
+    .experience-timeline li {
+      grid-template-columns: 32px 1fr;
+      gap: 15px;
+      padding: 27px 0 29px;
+    }
+
+    .timeline-description {
+      grid-column: 2;
+      margin-top: -7px;
+    }
+
+    .cta-panel .button {
+      width: 100%;
+      margin-top: 34px;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .about-title {
+      font-size: 54px;
+    }
+
+    .monogram-stage strong {
+      font-size: 96px;
+    }
+
+    .identity-note,
+    .skill-card {
+      padding: 20px;
+    }
+  }
+</style>

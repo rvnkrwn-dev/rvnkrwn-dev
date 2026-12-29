@@ -1,0 +1,59 @@
+---
+import { ABOUT, EXPERTISE } from "../config/site";
+import Icon from "./Icon.astro";
+---
+
+<section class="section approach-section" aria-labelledby="approach-heading">
+  <div class="container">
+    <div class="section-kicker eyebrow" data-reveal><span>02 /</span><span>Engineering, end to end</span></div>
+    <div class="approach-intro">
+      <h2 id="approach-heading" class="section-title" data-reveal>Full-stack thinking.<br /><span class="display-serif">Applied intelligence.</span></h2>
+      <div class="approach-copy" data-reveal>
+        <p>{ABOUT.paragraphs[1]}</p>
+        <a href="/about" class="text-link">A little more about me<Icon name="arrow-up-right" size={16} /></a>
+      </div>
+    </div>
+    <div class="expertise-grid">
+      {EXPERTISE.map((item, index) => <article class="expertise-card" data-reveal>
+        <div class="expertise-top"><span class="expertise-icon"><Icon name={item.icon} size={24} /></span><span class="eyebrow">0{index + 1}</span></div>
+        <h3>{item.title}</h3>
+        <p>{item.description}</p>
+        <span class="expertise-tools">{item.tools}</span>
+      </article>)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .approach-section { border-block: 1px solid var(--color-line); background: #171a15; }
+  .approach-intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 70px; align-items: end; }
+  .section-title { font-size: clamp(38px, 4.1vw, 56px); }
+  .display-serif { color: var(--color-accent); }
+  .approach-copy > p { color: var(--color-muted); font-size: 12px; line-height: 1.9; max-width: 430px; }
+  .approach-copy .text-link { font-size: 11px; margin-top: 15px; }
+  .expertise-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 44px; }
+  .expertise-card { display: flex; flex-direction: column; padding: 27px; background: #1c2019; border: 1px solid #ffffff0c; border-radius: 10px; transition: background .2s, border-color .2s; }
+  .expertise-card:hover { background: #22271c; border-color: #c5f27730; }
+  .expertise-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 30px; }
+  .expertise-top > .eyebrow { font-size: 9px; color: #939d85; }
+  .expertise-icon { color: var(--color-accent); }
+  .expertise-card > h3 { font-size: 19px; font-weight: 600; letter-spacing: -.035em; margin-bottom: 12px; }
+  .expertise-card > p { color: var(--color-muted); font-size: 11px; line-height: 1.9; margin-bottom: 29px; }
+  .expertise-tools { padding-top: 16px; border-top: 1px solid var(--color-line); font: 400 8px/1.7 var(--font-mono); color: #acb49f; margin-top: auto; }
+  @media (max-width: 1000px) {
+    .approach-intro { gap: 35px; }
+    .expertise-card { padding: 22px; }
+    .expertise-card > h3 { font-size: 16px; }
+    .expertise-tools { font-size: 7px; }
+  }
+  @media (max-width: 700px) {
+    .approach-intro { grid-template-columns: 1fr; gap: 25px; }
+    .section-title { font-size: clamp(35px, 8.5vw, 48px); }
+    .expertise-grid { grid-template-columns: 1fr; gap: 13px; margin-top: 30px; }
+    .expertise-card { padding: 26px; }
+    .expertise-top { margin-bottom: 23px; }
+    .expertise-card > h3 { font-size: 21px; }
+    .expertise-card > p { font-size: 12px; max-width: 360px; margin-bottom: 24px; }
+    .expertise-tools { font-size: 9px; }
+  }
+</style>

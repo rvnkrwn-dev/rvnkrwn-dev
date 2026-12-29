@@ -1,0 +1,82 @@
+---
+import { CONTACT, SITE } from "../config/site";
+import Icon from "./Icon.astro";
+---
+
+<section id="contact" class="section contact-section" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-panel">
+      <div class="contact-top"><div class="section-kicker eyebrow"><span>03 /</span><span>Have a project in mind?</span></div><span class="contact-availability"><span class="status-dot" />Let's connect</span></div>
+      <div class="contact-main" data-reveal>
+        <h2 id="contact-heading">Let's make<br />something <span class="display-serif">great.</span></h2>
+        <a href={`mailto:${SITE.email}`} class="contact-arrow" aria-label={`Start a conversation with ${SITE.name} by email`}><Icon name="arrow-up-right" size={56} /></a>
+      </div>
+      <div class="contact-bottom">
+        <div class="email-group">
+          <span class="eyebrow">It starts with a hello</span>
+          <a href={`mailto:${SITE.email}`} class="contact-email">{SITE.email}</a>
+          <button type="button" class="copy-email" data-email={SITE.email} aria-label="Copy email address" hidden><Icon name="copy" size={14} /><span>Copy email</span></button>
+          <p class="sr-only copy-status" role="status" aria-live="polite" aria-atomic="true" />
+        </div>
+        <div class="contact-details">
+          <p>{CONTACT.description}<br />{SITE.location}</p>
+          <div class="contact-socials">
+            {CONTACT.methods.filter((method) => method.icon !== "email").map((method) => <a href={method.link} target="_blank" rel="noopener noreferrer">{method.label}<Icon name="arrow-up-right" size={13} /></a>)}
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contact-section { padding-block: 88px; }
+  .contact-panel { position: relative; overflow: hidden; isolation: isolate; border: 1px solid #c5f27720; border-radius: 14px; padding: 43px 50px; background: #1d2218; }
+  .contact-panel::before { content: ""; position: absolute; z-index: -1; inset: 0; background: radial-gradient(ellipse at 95% 0%, #c5f2770c, transparent 60%); }
+  .contact-top { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .section-kicker { margin-bottom: 0; }
+  .contact-availability { display: flex; align-items: center; gap: 9px; font: 400 8px var(--font-mono); color: #b0bca1; }
+  .contact-main { display: flex; align-items: center; justify-content: space-between; gap: 30px; padding-block: 42px 40px; }
+  h2 { font-size: clamp(54px, 6.5vw, 87px); font-weight: 500; line-height: 1.03; letter-spacing: -.065em; }
+  h2 .display-serif { color: var(--color-accent); font-size: 1.1em; }
+  .contact-arrow { width: 117px; height: 117px; border-radius: 50%; flex-shrink: 0; display: flex; justify-content: center; align-items: center; color: #27391a; background: var(--color-accent); transition: transform .3s, background .3s; }
+  .contact-arrow:hover { background: #d5ffa0; transform: rotate(5deg) scale(1.04); }
+  .contact-bottom { display: flex; align-items: flex-end; justify-content: space-between; gap: 35px; border-top: 1px solid #c5f2771a; padding-top: 30px; }
+  .email-group > .eyebrow { font-size: 8px; }
+  .contact-email { display: block; font-size: 23px; font-weight: 500; letter-spacing: -.04em; margin-top: 10px; width: fit-content; }
+  .contact-email:hover { color: var(--color-accent); }
+  .copy-email { padding: 6px 0; border: 0; background: transparent; color: #b1bda1; font: 400 8px var(--font-mono); display: flex; gap: 7px; align-items: center; min-height: 34px; margin-top: 8px; }
+  .copy-email:hover { color: var(--color-accent); }
+  .contact-details { max-width: 360px; }
+  .contact-details > p { font-size: 11px; line-height: 1.9; color: #a7b398; }
+  .contact-socials { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 10px; }
+  .contact-socials > a { display: flex; align-items: center; gap: 7px; min-height: 37px; font-size: 10px; }
+  .contact-socials > a:hover { color: var(--color-accent); }
+  @media (max-width: 1000px) {
+    .contact-panel { padding: 35px; }
+    .contact-arrow { width: 100px; height: 100px; }
+    .contact-details { max-width: 290px; }
+    .contact-email { font-size: 21px; }
+  }
+  @media (max-width: 700px) {
+    .contact-section { padding-block: 50px; }
+    .contact-panel { padding: 28px 23px; }
+    .contact-top .eyebrow { font-size: 8px; }
+    .contact-availability { display: none; }
+    .contact-main { position: relative; padding-block: 32px; align-items: flex-end; gap: 10px; }
+    h2 { font-size: clamp(38px, 8.5vw, 54px); }
+    .contact-arrow { width: 48px; height: 48px; margin-bottom: 3px; }
+    .contact-arrow :global(svg) { width: 25px; height: 25px; }
+    .contact-bottom { display: block; padding-top: 24px; }
+    .contact-email { font-size: 21px; }
+    .contact-details { max-width: 100%; margin-top: 19px; }
+    .contact-socials { gap: 20px; }
+  }
+  @media (max-width: 360px) {
+    .contact-panel { padding: 25px 18px; }
+    h2 { font-size: 35px; }
+    .contact-arrow { width: 38px; height: 38px; }
+    .contact-email { font-size: 20px; }
+  }
+</style>
+
