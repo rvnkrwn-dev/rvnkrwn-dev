@@ -21,4 +21,4 @@ I'm **Revan**, a full-stack engineer based in Indonesia. On the R&D team at **BY
 
 I built [my portfolio](https://revan-kurniawan.vercel.app/) with **Astro**, **TypeScript** and **GSAP**. For this profile, I recreated the wireframe sculpture from my homepage with [108 rotating ellipses](./.github/profile/revan.svg) and a few lines of CSS.
 
-[Browse the source](./src) &nbsp;·&nbsp; [Run it locally](./QUICK_START.md) &nbsp;·&nbsp; [Project guide](./docs/portfolio.md)
+[Source code](./src) &nbsp;·&nbsp; [Quick start](./QUICK_START.md) &nbsp;·&nbsp; [Docs](./docs/portfolio.md)

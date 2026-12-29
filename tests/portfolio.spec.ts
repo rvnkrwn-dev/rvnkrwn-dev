@@ -148,10 +148,10 @@ for (const width of [320, 390, 768, 1024, 1440]) {
   }
 }
 
-test("content and navigation stay usable without JavaScript", async ({ browser }) => {
+test("content and navigation stay usable without JavaScript", async ({ browser, baseURL }) => {
   const context = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
-  await page.goto("http://127.0.0.1:3000/");
+  await page.goto(`${baseURL}/`);
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   await expect(page.locator("[data-project-card]:visible")).toHaveCount(5);
   await expect(page.locator("[data-engineering-highlight]:visible")).toHaveCount(3);
