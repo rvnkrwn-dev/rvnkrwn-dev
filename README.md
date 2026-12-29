@@ -1,24 +1,44 @@
 <p>
   <a href="https://revan-kurniawan.vercel.app/">
     <picture>
-      <source media="(prefers-reduced-motion: reduce)" srcset="./.github/profile/revan.svg#still">
-      <img src="./.github/profile/revan.svg" width="100%" alt="Revan Kurniawan — visit my portfolio">
+      <source media="(prefers-reduced-motion: reduce) and (prefers-color-scheme: dark)" srcset="./.github/profile/jakarta.svg#night-still">
+      <source media="(prefers-reduced-motion: reduce)" srcset="./.github/profile/jakarta.svg#still">
+      <source media="(prefers-color-scheme: dark)" srcset="./.github/profile/jakarta.svg#night">
+      <img src="./.github/profile/jakarta.svg" width="100%" alt="Revan Kurniawan — visit my portfolio">
     </picture>
   </a>
 </p>
 
-I'm **Revan**, a full-stack engineer based in Indonesia. On the R&D team at **BYRU HRIS Indonesia**, I build tools that let HR teams set their own payroll rules. I also use machine learning to help sales teams find relevant leads.
+<p align="center">
+  <a href="https://revan-kurniawan.vercel.app/"><strong>Portfolio</strong></a> &nbsp; · &nbsp;
+  <a href="https://www.linkedin.com/in/rvnkrwn/"><strong>LinkedIn</strong></a> &nbsp; · &nbsp;
+  <a href="mailto:rvnkrwn@gmail.com"><strong>Email me</strong></a>
+</p>
 
-[**Portfolio**](https://revan-kurniawan.vercel.app/) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/rvnkrwn/) &nbsp;·&nbsp; [Email](mailto:rvnkrwn@gmail.com)
+**Halo! I'm Revan**, a full-stack engineer on the R&D team at **BYRU HRIS Indonesia**. I build software that lets companies define their own payroll rules. I also use machine learning to help sales teams prioritize leads.
 
-## Selected work
+At **Telkom University**, I mentored **50+ students** through code reviews and debugging&nbsp;sessions.
 
-- **[RUKUN](https://github.com/rvnkrwn-dev/Rukun)** — I automated routine letters for neighborhood offices, cutting processing time by up to **80%**.
-- **[D’Las Smart Tour](https://github.com/rvnkrwn-dev/tugas-akhir-dlas-smart-tour)** — I built a **360°** tour so visitors can explore D’Las Lembah Asri before booking tickets.
-- **[PUSON](https://github.com/rvnkrwn-dev/PUSON-APP)** — I built a dashboard for Indonesian health workers to track children's growth and prepare monthly reports.
+### Tools I use
 
-## Inside this repository
+<img src="./.github/profile/tools.svg" width="394" alt="TypeScript, React, Vue.js, Nuxt, Node.js, Go, Python and PostgreSQL" title="TypeScript · React · Vue.js · Nuxt · Node.js · Go · Python · PostgreSQL">
 
-I built [my portfolio](https://revan-kurniawan.vercel.app/) with **Astro**, **TypeScript** and **GSAP**. For this profile, I recreated the wireframe sculpture from my homepage with [108 rotating ellipses](./.github/profile/revan.svg) and a few lines of CSS.
+### Projects I've built
 
-[Source code](./src) &nbsp;·&nbsp; [Quick start](./QUICK_START.md) &nbsp;·&nbsp; [Docs](./docs/portfolio.md)
+<p>
+  <img align="left" width="44" height="44" src="./.github/profile/rukun.svg" alt="">
+  <a href="https://github.com/rvnkrwn-dev/Rukun"><strong>RUKUN</strong></a><br>
+  Cut letter processing time by up&nbsp;to&nbsp;<strong>80%</strong>.
+</p>
+
+<p>
+  <img align="left" width="44" height="44" src="./.github/profile/dlas.svg" alt="">
+  <a href="https://github.com/rvnkrwn-dev/tugas-akhir-dlas-smart-tour"><strong>D’Las Smart Tour</strong></a><br>
+  Explore the park in <strong>360°</strong> and book&nbsp;tickets.
+</p>
+
+<p>
+  <img align="left" width="44" height="44" src="./.github/profile/puson.svg" alt="">
+  <a href="https://github.com/rvnkrwn-dev/PUSON-APP"><strong>PUSON</strong></a><br>
+  Track child growth at community&nbsp;clinics.
+</p>
