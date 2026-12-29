@@ -21,24 +21,29 @@ At **Telkom University**, I mentored **50+ students** through code reviews and d
 
 ### Tools I use
 
-<img src="./.github/profile/tools.svg" width="394" alt="TypeScript, React, Vue.js, Nuxt, Node.js, Go, Python and PostgreSQL" title="TypeScript · React · Vue.js · Nuxt · Node.js · Go · Python · PostgreSQL">
+<a href="https://revan-kurniawan.vercel.app/about#skills-title">
+  <img src="./.github/profile/tools.svg" width="394" alt="Explore my skills in TypeScript, React, Vue.js, Nuxt, Node.js, Go, Python and PostgreSQL" title="TypeScript · React · Vue.js · Nuxt · Node.js · Go · Python · PostgreSQL">
+</a>
 
 ### Projects I've built
 
 <p>
-  <img align="left" width="44" height="44" src="./.github/profile/rukun.svg" alt="">
-  <a href="https://github.com/rvnkrwn-dev/Rukun"><strong>RUKUN</strong></a><br>
-  Cut letter processing time by up&nbsp;to&nbsp;<strong>80%</strong>.
+  <a href="https://github.com/rvnkrwn-dev/Rukun">
+    <img align="left" width="44" height="44" src="./.github/profile/rukun.svg" alt="">
+    <strong>RUKUN</strong></a><br>
+  I cut letter processing time by up&nbsp;to&nbsp;<strong>80%</strong>.
 </p>
 
 <p>
-  <img align="left" width="44" height="44" src="./.github/profile/dlas.svg" alt="">
-  <a href="https://github.com/rvnkrwn-dev/tugas-akhir-dlas-smart-tour"><strong>D’Las Smart Tour</strong></a><br>
+  <a href="https://github.com/rvnkrwn-dev/tugas-akhir-dlas-smart-tour">
+    <img align="left" width="44" height="44" src="./.github/profile/dlas.svg" alt="">
+    <strong>D’Las Smart Tour</strong></a><br>
   Explore the park in <strong>360°</strong> and book&nbsp;tickets.
 </p>
 
 <p>
-  <img align="left" width="44" height="44" src="./.github/profile/puson.svg" alt="">
-  <a href="https://github.com/rvnkrwn-dev/PUSON-APP"><strong>PUSON</strong></a><br>
+  <a href="https://github.com/rvnkrwn-dev/PUSON-APP">
+    <img align="left" width="44" height="44" src="./.github/profile/puson.svg" alt="">
+    <strong>PUSON</strong></a><br>
   Track child growth at community&nbsp;clinics.
 </p>
